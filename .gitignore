@@ -28,6 +28,9 @@ backend/venv/
 backend/__pycache__/
 backend/.pytest_cache/
 backend/*.pyc
+backend/models/
+backend/data/
+backend/mlruns/
 
 # Node
 node_modules/
