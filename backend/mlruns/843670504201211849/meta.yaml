@@ -1,0 +1,7 @@
+artifact_location: file:///C:/Users/pakhi/OneDrive/Documents/Projects/credit-risk-explainer/backend/mlruns/843670504201211849
+creation_time: 1775195899061
+experiment_id: '843670504201211849'
+last_update_time: 1775195899061
+lifecycle_stage: active
+name: credit_transaction_classifier
+workspace: default

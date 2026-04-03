@@ -1,0 +1,9 @@
+[('preprocessor', ColumnTransformer(transformers=[('categorical',
+                                 OneHotEncoder(handle_unknown='ignore'),
+                                 ['category', 'merchant', 'archetype']),
+                                ('numeric', 'passthrough',
+                                 ['amount', 'monthly_spend_ratio',
+                                  'credit_utilization', 'missed_payment_flag',
+                                  'emi_to_income_ratio', 'rolling_30d_spend',
+                                  'is_weekend', 'day_of_month', 'month'])])), ('model', LGBMClassifier(colsample_bytree=0.85, learning_rate=0.05, n_estimators=300,
+               n_jobs=-1, random_state=42, subsample=0.85))]

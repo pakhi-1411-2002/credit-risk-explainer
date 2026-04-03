@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/pakhi/OneDrive/Documents/Projects/credit-risk-explainer/backend/mlruns/843670504201211849/7bd73c55dc274119856d9000829dc63c/artifacts
+end_time: 1775195928732
+entry_point_name: ''
+experiment_id: '843670504201211849'
+lifecycle_stage: active
+run_id: 7bd73c55dc274119856d9000829dc63c
+run_name: xgboost_unresolved_only
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1775195924987
+status: 3
+tags: []
+user_id: pakhi

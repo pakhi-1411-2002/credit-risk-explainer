@@ -1,0 +1,15 @@
+digest: b43fe804
+name: dataset
+profile: '{"num_rows": 5096, "num_elements": 61152}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "amount", "required": true},
+  {"type": "double", "name": "monthly_spend_ratio", "required": true}, {"type": "double",
+  "name": "credit_utilization", "required": true}, {"type": "long", "name": "missed_payment_flag",
+  "required": true}, {"type": "double", "name": "emi_to_income_ratio", "required":
+  true}, {"type": "double", "name": "rolling_30d_spend", "required": true}, {"type":
+  "string", "name": "category", "required": true}, {"type": "string", "name": "merchant",
+  "required": true}, {"type": "string", "name": "archetype", "required": true}, {"type":
+  "long", "name": "is_weekend", "required": true}, {"type": "integer", "name": "day_of_month",
+  "required": true}, {"type": "integer", "name": "month", "required": true}]}'
+source: '{"tags": {"mlflow.user": "pakhi", "mlflow.source.name": "C:\\Users\\pakhi\\OneDrive\\Documents\\Projects\\credit-risk-explainer\\backend\\app\\train_classifier.py",
+  "mlflow.source.type": "LOCAL", "mlflow.source.git.commit": "cad43b0de1278db6b2646c93791760e84ba56e58"}}'
+source_type: code
