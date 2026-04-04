@@ -1,8 +1,24 @@
-from fastapi import FastAPI
+from __future__ import annotations
 
-app = FastAPI()
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from slowapi.errors import RateLimitExceeded
+
+from app.api.routes import limiter, router
+
+
+app = FastAPI(title="Credit Risk Explainer API")
+app.state.limiter = limiter
+app.include_router(router)
 
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+@app.exception_handler(RateLimitExceeded)
+async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
+    return JSONResponse(
+        status_code=429,
+        content={"detail": "Rate limit exceeded. Slow down and try again."},
+    )
