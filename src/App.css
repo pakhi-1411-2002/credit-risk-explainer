@@ -24,7 +24,6 @@
   .framework,
   .vite {
     inset-inline: 0;
-    margin: 0 auto;
   }
 
   .base {
@@ -91,7 +90,6 @@
 
   @media (max-width: 1024px) {
     flex-direction: column;
-    text-align: center;
   }
 }
 

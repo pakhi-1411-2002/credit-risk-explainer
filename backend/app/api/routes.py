@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 from typing import Any
+import numpy as np
 
 import pandas as pd
 from fastapi import APIRouter, File, HTTPException, Request, UploadFile
@@ -36,15 +37,16 @@ REQUIRED_UPLOAD_COLUMNS = {
     "amount",
     "merchant",
     "category",
+    "is_essential",
+    "archetype",
+    "monthly_income",
+    "credit_limit",
     "monthly_spend_ratio",
     "credit_utilization",
     "missed_payment_flag",
     "emi_to_income_ratio",
     "rolling_30d_spend",
-    "archetype",
-    "is_weekend",
-    "day_of_month",
-    "month",
+    "year_month",
 }
 
 
@@ -202,7 +204,18 @@ async def upload_transactions_csv(request: Request, file: UploadFile = File(...)
 
         user_id = user_ids[0]
         df["user_id"] = df["user_id"].astype(str)
-        df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
+
+        # derive model-serving calendar features from date
+        df["date"] = pd.to_datetime(df["date"])
+        df["day_of_month"] = df["date"].dt.day
+        df["is_weekend"] = (df["date"].dt.weekday >= 5).astype(int)
+        df["month"] = df["date"].dt.month
+
+        if "hour_of_day" not in df.columns:
+            rng = np.random.default_rng(42)
+            df["hour_of_day"] = rng.integers(7, 23, size=len(df))
+
+        df["date"] = df["date"].dt.strftime("%Y-%m-%d")
 
         data_store.save_user_transactions(user_id, df)
 

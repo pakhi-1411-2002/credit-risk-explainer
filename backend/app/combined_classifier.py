@@ -54,10 +54,12 @@ class CombinedClassifier:
         confidence = prob_essential if label == ESSENTIAL else 1.0 - prob_essential
 
         top_features = []
-        if self.explainability is not None:
+        explainability = getattr(self, "explainability", None)
+
+        if explainability is not None:
             top_features = extract_top_shap_contributions(
                 pipeline=self.ml_pipeline,
-                explainability=self.explainability,
+                explainability=explainability,
                 input_row=row,
                 top_k=3,
             )
